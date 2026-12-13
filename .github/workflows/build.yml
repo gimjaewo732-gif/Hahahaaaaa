@@ -22,10 +22,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip ai.zip
+      - name: Unzip zip
         run: |
           mkdir site
-          unzip -o ai.zip -d site
+          unzip -o "$(ls *.zip | head -n 1)" -d site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -44,10 +44,10 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - name: Unzip ai.zip
+      - name: Unzip zip
         run: |
           mkdir www
-          unzip -o ai.zip -d www
+          unzip -o "$(ls *.zip | head -n 1)" -d www
       - name: Create Android project
         run: |
           npm init -y
